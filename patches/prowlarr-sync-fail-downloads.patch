@@ -151,7 +151,7 @@ index 0000000..a8733c7
 +    }
 +}
 diff --git a/src/NzbDrone.Core/Indexers/IndexerBaseSettings.cs b/src/NzbDrone.Core/Indexers/IndexerBaseSettings.cs
-index 5bada9b..b0ba068 100644
+index 7b2e8fa..9af98dc 100644
 --- a/src/NzbDrone.Core/Indexers/IndexerBaseSettings.cs
 +++ b/src/NzbDrone.Core/Indexers/IndexerBaseSettings.cs
 @@ -1,3 +1,4 @@
@@ -159,12 +159,9 @@ index 5bada9b..b0ba068 100644
  using FluentValidation;
  using NzbDrone.Core.Annotations;
  
-@@ -29,6 +30,9 @@ public class IndexerBaseSettings
- 
-         [FieldDefinition(3, Type = FieldType.Select, Label = "IndexerSettingsLimitsUnit", SelectOptions = typeof(IndexerLimitsUnit), HelpText = "IndexerSettingsLimitsUnitHelpText", Advanced = true)]
-         public int LimitsUnit { get; set; } = (int)IndexerLimitsUnit.Day;
+@@ -41,3 +42,6 @@ public class IndexerBaseSettings
 +
-+        [FieldDefinition(4, Type = FieldType.Select, SelectOptions = typeof(FailDownloadReason), Label = "Fail Downloads", HelpText = "Synced indexers fail, blocklist, and search again for releases containing these file types. Left unset, each indexer keeps the value set in the arr.")]
++        [FieldDefinition(5, Type = FieldType.Select, SelectOptions = typeof(FailDownloadReason), Label = "Fail Downloads", HelpText = "Synced indexers fail, blocklist, and search again for releases containing these file types. Left unset, each indexer keeps the value set in the arr.")]
 +        public IEnumerable<int> FailDownloads { get; set; } = new List<int>();
      }
  
